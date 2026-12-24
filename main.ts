@@ -3,45 +3,45 @@
  * Les capteurs donnent une valeur : c'est à l'élève d'écrire ses conditions.
  */
 
-// ============================================================
-//  RÉGLAGES : les seules lignes à changer si besoin
-// ============================================================
-// Si la gauche et la droite sont inversées, échanger P13 et P12.
-const BROCHE_LIGNE_GAUCHE = DigitalPin.P13
-const BROCHE_LIGNE_DROITE = DigitalPin.P12
-
-const BROCHE_INFRAROUGE_GAUCHE = DigitalPin.P2
-const BROCHE_INFRAROUGE_DROITE = DigitalPin.P11
-const BROCHE_TRIG = DigitalPin.P14
-const BROCHE_ECHO = DigitalPin.P15
-const BROCHE_LUMIERE = AnalogPin.P1
-const BROCHE_TELECOMMANDE = DigitalPin.P16
-// ============================================================
-
-enum CoteRobot {
+enum CoteVoiture3 {
     //% block="gauche"
     Gauche = 0,
     //% block="droit"
     Droit = 1
 }
 
-enum ValeurCapteur {
+enum Valeur3 {
     //% block="0"
     Zero = 0,
     //% block="1"
     Un = 1
 }
 
-enum SensMoteur {
+enum SensVoiture3 {
     //% block="avance"
     Avant = 0,
     //% block="recule"
     Arriere = 1
 }
 
-//% color="#7A3E9D" icon="\uf1b9" weight=100 block="Robot 3e"
+//% color="#7A3E9D" icon="\uf1b9" weight=100 block="Robot 3ème"
 //% groups="['Capteurs', 'Actionneurs']"
 namespace chaabaneRobot3e {
+
+    // ============================================================
+    //  RÉGLAGES : les seules lignes à changer si besoin
+    // ============================================================
+    // Si la gauche et la droite sont inversées, échanger P13 et P12.
+    const BROCHE_LIGNE_GAUCHE = DigitalPin.P13
+    const BROCHE_LIGNE_DROITE = DigitalPin.P12
+
+    const BROCHE_INFRAROUGE_GAUCHE = DigitalPin.P2
+    const BROCHE_INFRAROUGE_DROITE = DigitalPin.P11
+    const BROCHE_TRIG = DigitalPin.P14
+    const BROCHE_ECHO = DigitalPin.P15
+    const BROCHE_LUMIERE = AnalogPin.P1
+    const BROCHE_TELECOMMANDE = DigitalPin.P16
+    // ============================================================
 
     // ---------- Circuit PCA9685 (moteurs et LED), en I2C ----------
     const ADRESSE = 0x43
@@ -100,8 +100,8 @@ namespace chaabaneRobot3e {
     //% blockId=chaabane_robot3e_ligne_egal
     //% block="capteur de ligne $cote = $valeur"
     //% group="Capteurs" weight=100
-    export function capteurLigne(cote: CoteRobot, valeur: ValeurCapteur): boolean {
-        return pins.digitalReadPin(cote == CoteRobot.Gauche ? BROCHE_LIGNE_GAUCHE : BROCHE_LIGNE_DROITE) == valeur
+    export function capteurLigne(cote: CoteVoiture3, valeur: Valeur3): boolean {
+        return pins.digitalReadPin(cote == CoteVoiture3.Gauche ? BROCHE_LIGNE_GAUCHE : BROCHE_LIGNE_DROITE) == valeur
     }
 
     /**
@@ -110,8 +110,8 @@ namespace chaabaneRobot3e {
     //% blockId=chaabane_robot3e_infrarouge
     //% block="capteur infrarouge $cote"
     //% group="Capteurs" weight=90
-    export function capteurInfrarouge(cote: CoteRobot): number {
-        return pins.digitalReadPin(cote == CoteRobot.Gauche ? BROCHE_INFRAROUGE_GAUCHE : BROCHE_INFRAROUGE_DROITE)
+    export function capteurInfrarouge(cote: CoteVoiture3): number {
+        return pins.digitalReadPin(cote == CoteVoiture3.Gauche ? BROCHE_INFRAROUGE_GAUCHE : BROCHE_INFRAROUGE_DROITE)
     }
 
     const DISTANCE_MAXI = 400
@@ -231,12 +231,12 @@ namespace chaabaneRobot3e {
     //% vitesse.min=0 vitesse.max=100 vitesse.defl=50
     //% inlineInputMode=inline
     //% group="Actionneurs" weight=100
-    export function moteur(cote: CoteRobot, sens: SensMoteur, vitesse: number): void {
+    export function moteur(cote: CoteVoiture3, sens: SensVoiture3, vitesse: number): void {
         demarrer()
         const v = Math.round(Math.constrain(vitesse, 0, 100) * MAXI / 100)
-        const s = sens == SensMoteur.Arriere ? MAXI : 0
-        ecrireVoie(cote == CoteRobot.Gauche ? VOIE_SENS_GAUCHE : VOIE_SENS_DROIT, s)
-        ecrireVoie(cote == CoteRobot.Gauche ? VOIE_VITESSE_GAUCHE : VOIE_VITESSE_DROIT, v)
+        const s = sens == SensVoiture3.Arriere ? MAXI : 0
+        ecrireVoie(cote == CoteVoiture3.Gauche ? VOIE_SENS_GAUCHE : VOIE_SENS_DROIT, s)
+        ecrireVoie(cote == CoteVoiture3.Gauche ? VOIE_VITESSE_GAUCHE : VOIE_VITESSE_DROIT, v)
     }
 
     /**

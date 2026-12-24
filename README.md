@@ -1,4 +1,4 @@
-# chaabane_robot_3e
+# chaabane_robot_3eme
 
 Extension MakeCode en français pour le robot K-bit (Keyestudio KS0426) et la carte micro:bit. Version 3e : les capteurs donnent une valeur, et l'élève écrit lui-même ses conditions.
 
