@@ -10,8 +10,11 @@ Extension MakeCode en français pour le robot K-bit (Keyestudio KS0426) et la ca
 | capteur infrarouge gauche / droit | 0 ou 1 |
 | capteur à ultrasons : distance (cm) | de 0 à 400 (400 = rien détecté) |
 | capteur de luminosité | de 0 à 1023 |
+| télécommande : numéro reçu | le numéro de la touche appuyée, 0 si aucune |
 | moteur gauche / droit avance / recule | 0 à 100 % (0 = arrêt) |
 | LED rouge, vert, bleu | trois valeurs de 0 à 255 (0, 0, 0 = éteint) |
+
+Quand la télécommande est utilisée, le capteur à ultrasons mesure seulement jusqu'à 1 m (il donne 400 au-delà).
 
 ## Installer
 
